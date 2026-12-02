@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flood & Heavy Downpour Commute Warning</title>
+  <!-- Leaflet Map CSS (Free, No API Key Required) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Urgent Alert Banner -->
+  <header class="alert-banner">
+    <span class="badge">SEVERE FLOOD WARNING</span>
+    <p>Heavy downpour active. Avoid low-lying underpasses and riverbanks. Last updated: <strong id="global-timestamp">Just now</strong></p>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="app-container">
+    
+    <!-- Sidebar / Search & Details Panel -->
+    <aside class="sidebar">
+      <h1>Commute Flood Map</h1>
+      <p class="subtitle">Check your route for waterlogged streets and closures.</p>
+
+      <!-- Acceptance Criteria 1: Search Bar -->
+      <form id="search-form" class="search-box">
+        <input 
+          type="text" 
+          id="route-search" 
+          placeholder="Search street (e.g., Recto Ave, Limketkai)..." 
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <!-- Quick Filter Chips -->
+      <div class="quick-links">
+        <span>Quick check:</span>
+        <button type="button" class="chip" data-query="Recto">CM Recto Ave</button>
+        <button type="button" class="chip" data-query="Velez">Velez St</button>
+        <button type="button" class="chip" data-query="Kauswagan">Kauswagan Hwy</button>
+      </div>
+
+      <!-- Acceptance Criteria 2 & 3: Dynamic Summary Card -->
+      <div id="details-panel" class="details-card empty-state">
+        <p>Click any warning marker on the map or search a street above to inspect flood depth, road status, and safe detours.</p>
+      </div>
+
+      <!-- Map Legend -->
+      <div class="legend">
+        <h3>Map Legend</h3>
+        <div class="legend-item"><span class="dot red"></span> Impassable / Road Closed</div>
+        <div class="legend-item"><span class="dot orange"></span> Passable with Caution (Knee-deep)</div>
+        <div class="legend-item"><span class="line green"></span> Recommended Safe Detour</div>
+      </div>
+    </aside>
+
+    <!-- Live Interactive Map -->
+    <main id="map"></main>
+
+  </div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
